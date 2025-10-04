@@ -1,0 +1,360 @@
+/* Navbar container */
+.navbar {
+  /* #c6b2e0 */
+  background-color: #cab2e7;
+  color: #7b5ba0;
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  height: fit-content;
+  box-shadow: 0 6px 12px rgba(120, 85, 160, 0.2);
+  font-family: 'Georgia', 'Segoe UI', serif;
+  font-size: 0.8em;
+}
+
+h3{
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #6a4a94;
+  text-align: center;
+}
+
+h4{
+  margin-top: 10px;
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #654a94;
+  text-align: center;
+}
+
+h6{
+  margin-top: 10px;
+  margin-bottom: 10px;
+  color: #6d39bb;
+  text-align: center;
+}
+
+/* copilot button */
+.purple-button {
+  /* #a984d6 */
+  background-color: #a984d6;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-family: 'Georgia', 'Segoe UI', serif;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(120, 85, 160, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+  width: 200px;
+}
+
+/* Hover effect */
+.purple-button:hover {
+  background-color: #6b4aa7;
+  box-shadow: 0 6px 14px rgba(107, 74, 167, 0.4);
+}
+
+.purple-input{
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #4b3172;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: white;
+  background-clip: padding-box;
+  border: 1px solid #562192;
+  border-radius: 5px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+
+.purple-input:focus{
+  outline: none;
+  border-color: #562192; /* Your purple color */
+  box-shadow: 0 0 0 2px rgba(86, 33, 146, 0.25); /* Optional glow effect */
+}
+/* My button */
+/* .button{
+    
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #4b3172;
+  text-align: center;
+  margin: 12px 0;
+  display: block;
+  padding: 8px 12px;
+  background-color: #a984d6;
+  color: #7240aa;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+} */
+/* end of my button */
+.label-color{
+    font-weight: bold;
+    color: #76569b;
+}
+
+.label-color-normal{
+    font-weight: normal;
+    color: #795897;
+}
+
+.label-color-normal-bright{
+    font-weight: normal;
+    color: #ded1f3;
+}
+
+
+/* Website name / header */
+.navbar h3 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #4b3172;
+  text-align: center;
+}
+
+/* Nav links (stacked) */
+.navbar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar ul li {
+  margin: 12px 0;
+  
+}
+
+.navbar ul li a {
+  display: block;
+  padding: 8px 12px;
+
+  /* #a984d6 */
+  background-color: #a984d6;
+
+  color: #735299;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* .navbar ul li a:hover {
+  background-color: #553570;
+} */
+
+
+/* Hover effect */
+.navbar ul li a:hover {
+  /* 8a5eb3 */
+  background-color: #7945aa;
+  color: #b190da;
+  text-shadow: 0 0 10px #a67bd6;
+
+}
+
+/* Separator line between links */
+.navbar ul li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background-color: #b49dd1;
+}
+
+[name="datum"]{
+  font-size: 13px;
+  width: 50px;
+}
+
+[name="vremena_od"]{
+    position: absolute;
+    z-index: 10;
+    background-color:#a984d6;
+    border: 1px solid #6b4aa7;
+    padding-right: 20px;
+    padding-top: 10px;
+    color: white;
+}
+
+[name="vremena_od"] li {
+    margin-left: -15px;
+}
+
+
+[name="vremena_do"]{
+    position: absolute;
+    z-index: 10;
+    background-color:#a984d6;
+    border: 1px solid #6b4aa7;
+    padding-right: 20px;
+    padding-top: 10px;
+    color: white;
+    margin-left: -70px;
+}
+
+[name="vremena_do"] li {
+    margin-left: -15px;
+}
+
+.show{
+    display: block;
+}
+
+.card-view{
+  margin-top: 10px;
+  border: 1px solid #a984d6;
+  border-radius: 10px;
+  padding: 20px 0 20px 0;
+  background-color:#cab2e7;
+}
+
+#everything{
+  margin: 10px;
+}
+
+[name='sati_li']{
+  line-height: 40px;
+  border-bottom: 1px solid #562192;
+  width: fit-content;
+
+}
+
+[name='sati_od']{
+  cursor: pointer;
+}
+
+[name='sati_do']{
+  cursor: pointer;
+}
+
+[name='oznaka']{
+  cursor: pointer;
+}
+
+[name='close']{
+  cursor: pointer;
+}
+
+.smena-size{
+  width: 70px;
+}
+
+[name='close']{
+  text-align: center;
+  margin-left: 10px;
+}
+
+
+.margin-l-r{
+  margin-right: 10px;
+  margin-left: 10px;
+  
+}
+
+
+
+[name='korisnik']{
+  line-height: 40px;
+  border-bottom: 2px solid #562192;
+  width: fit-content;
+  margin-left: -20px;
+}
+
+.show{
+  display: block;
+}
+
+.nesacuvani{
+  
+}
+
+
+
+input[type='radio']{
+  accent-color: #8e00cf;
+  transform: scale(1.5); 
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+input[type='radio']:active{
+  accent-color: #56037c;
+}
+
+input[type='radio']:checked{
+  accent-color: #8e00cf;
+}
+
+input[type='radio']:focus{
+  accent-color: #8e00cf;
+}
+
+input[type='radio']:hover{
+  accent-color: #8e00cf;
+}
+
+
+.radio-label {
+  vertical-align: middle;
+  /* display: flex;
+  align-items: center;
+  gap: 10px; */
+}
+
+.margin-lr-1 {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.check-tap-2{
+  transform: scale(1.5);
+  background-color: #eadaf5;
+  margin-right: 10px;  
+  /* vertical-align: ; */
+  accent-color: #8c4aca;
+}
+
+.mesec_godina{
+  margin: 5px; 
+}
+
+/* Zahtevi */
+.prihvati_zahtev{
+    border-radius: 5px;
+    background-color: #c92ba6;
+    color: white;
+    border: none;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(87, 6, 67, 0.3);
+    
+}
+
+.odbij_zahtev{
+    border-radius: 5px;
+    background-color: rgb(143, 79, 202);
+    color: white;
+    border: none;
+    padding: 10px;
+    margin: 3px;
+    box-shadow: 0 7px 10px rgba(120, 85, 160, 0.3);
+}
+
+.bg-pink{
+  background-color: rgb(230, 119, 206);
+}

@@ -1,0 +1,52 @@
+/* Calendar container */
+.ui-datepicker {
+  background: #8800f7;
+  border: 1px solid #ccc;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  padding: 10px;
+  width: 280px;
+}
+
+/* Header */
+.ui-datepicker-header {
+  background: #a155f7;
+  color: rgb(103, 8, 158);
+  font-size: 20px;
+  vertical-align: middle;
+  padding: 5px;
+  border-bottom: 1px solid #ccc;
+  height: 90px;
+}
+
+/* Day names */
+.ui-datepicker th {
+  color: #e1bbff;
+  font-weight: bold;
+}
+
+/* Individual date cells */
+.ui-datepicker td a {
+  background: #8800f7;
+  color: #333;
+  padding: 5px;
+  text-align: center;
+  display: block;
+  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+}
+
+/* Hover effect */
+.ui-datepicker td a:hover {
+  background: #c300ff;
+  color: white;
+}
+
+/* c300ff */
+
+/* Selected date */
+.ui-datepicker .ui-state-active {
+  background: #8c00ff;
+  color: white;
+}

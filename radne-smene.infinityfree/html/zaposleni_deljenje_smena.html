@@ -1,0 +1,427 @@
+<div id="info_deljenje_smena" name="info">
+  <div id="info_notifikacije_odabrani">
+    <div class="margin-lr">
+      <p
+        id="close_notifikacije_odabrani"
+        class="fc-white"
+        style="float: right; padding: 5px 5px 5px 5px"
+      >
+        X
+      </p>
+    </div>
+    <div class="card-view fs-6 bg-pink" style="padding: 10px">
+      <p style="color: white">
+        Odaberi korisnike kojima želiš da podeliš svoje smene. Odabrani
+        korisnici će dobijati notifikacije svaki put kada uneseš smene za novu
+        nedelju. Oni će moći da vide sve tvoje smene.
+      </p>
+    </div>
+  </div>
+  <div id="info_ikonice_2">
+    <div class="margin-lr">
+      <p
+        id="close_ikonice_2"
+        class="fc-white"
+        style="float: right; margin: 5px 5px 5px 0"
+      >
+        X
+      </p>
+    </div>
+    <div class="card-view fs-6 bg-pink" style="padding: 10px">
+      <p>
+        <img style="display: inline" src="icons/x_purple_2.png" width="25" />
+        <span style="color: white"
+          >Ova ikonica znači "Ne želim više da delim svoje smene sa ovim
+          korisnikom."</span
+        >
+      </p>
+    </div>
+  </div>
+  <div id="info_zainteresovani_baza">
+    <div class="margin-lr">
+      <p
+        id="close_zainteresovani_baza"
+        class="fc-white"
+        style="float: right; margin: 5px 5px 5px 0"
+      >
+        X
+      </p>
+    </div>
+    <div class="card-view fs-6 bg-pink" style="padding: 10px">
+      <p style="color: #ffffff">
+        Zainteresovani korisnici čija su imena napisana ružičastim slovima su
+        odabrani, ali nisu sačuvani u bazi.
+      </p>
+      <p style="color: #ffffff">
+        Klikni na Sačuvaj zainteresovane korisnike kad završiš sa dodavanjem
+        korisnika.
+      </p>
+      <p style="color: #ffffff">
+        Imena korisnika koji su sačuvani u bazi su napisana ljubičastim slovima.
+      </p>
+    </div>
+  </div>
+</div>
+
+<h3 name="naslov" style="margin-top: 10px">DELJENJE SMENA</h3>
+<div class="card-view" id="odabir_korisnika_header">
+  <div class="header-list-portrait">
+    <p style="color: white; padding-bottom: 16px; text-align: center">
+      Odaberi korisnike kojima želiš da podeliš svoje smene.
+    </p>
+  </div>
+</div>
+
+<div class="card-view" style="padding: 10px">
+  <fieldset>
+    <label for="ime_korisnika" class="label-color-normal">
+      <p style="margin: 2px; font-size: 16px">
+        <i>Pretraži i odaberi korisnike kojima želiš da deliš smene.</i>
+      </p>
+      <p style="margin: 2px; font-size: 16px">Unesi ime i/ili prezime:</p>
+    </label>
+    <input
+      type="text"
+      class="purple-input"
+      name="ime_korisnika"
+      id="ime_korisnika"
+    />
+    <div
+      class="card-view"
+      id="content_korisnici"
+      style="
+        width: fit-content;
+        position: absolute;
+        height: fit-content;
+        display: none;
+        padding: 5px;
+      "
+    >
+      <ul style="list-style-type: none" id="ponudjeni_korisnici"></ul>
+    </div>
+  </fieldset>
+</div>
+<div class="card-view">
+  <ul
+    id="nesacuvani_odabrani_zainteresovani_korisnici"
+    style="list-style-type: none"
+  ></ul>
+</div>
+
+<div class="card-view d-flex">
+  <button
+    id="sacuvaj_zainteresovane"
+    class="purple-button"
+    style="margin: 0 auto; width: fit-content"
+  >
+    Sačuvaj zainteresovane korisnike
+  </button>
+</div>
+
+<div class="card-view" style="padding: 10px" id="content_odabrani_korisnici">
+  <h5 class="label-color">
+    Zainteresovani korisnici koji imaju pristup smenama:
+  </h5>
+  <ul id="odabrani_korisnici" style="list-style-type: none"></ul>
+</div>
+
+<div class="card-view fs-6 bg-pink" style="padding: 10px" name="info">
+  <div class="margin-lr" style="margin: 5px">
+    <p
+      id="close_zahtevi"
+      class="fc-white"
+      style="float: right; margin: 5px 5px 5px 0"
+    >
+      X
+    </p>
+  </div>
+  <p style="color: white">
+    Ovde su izlistani korisnici koji žele da podeliš svoje smene sa njima.
+  </p>
+  <p style="color: white">Možeš da prihvatiš ili da odbiješ njihov zahtev.</p>
+</div>
+
+<div class="card-view" id="zahtevi_header">
+  <div class="header-list-portrait">
+    <p style="color: white; padding-bottom: 16px; text-align: center">
+      Zahtevi za deljenje smena
+    </p>
+  </div>
+
+  <div>
+    <table
+      id="primljeni_zahtevi"
+      style="table-layout: fixed; width: 100%"
+    ></table>
+  </div>
+</div>
+
+<div id="dialog_poruka"></div>
+
+<div id="test_share"></div>
+
+<!-- <script
+    src="https://code.jquery.com/jquery-3.7.1.js"
+    integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+    crossorigin="anonymous"></script> 
+<script src="js/jquery-ui.js"></script>  -->
+<!-- <script src="js/info.js"></script> -->
+<script>
+  if (getCookie("show_info") == "true") {
+    show_info_balloon_callback("info_deljenje_smena", function () {
+      $("[name='naslov']")[0].scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  } else if (getCookie("show_info") == "false") {
+    hide_all_info_balloons_callback(function () {
+      $("[name='naslov']")[0].scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  }
+
+  hide_info_balloon_callback("info_ikonice", function () {
+    $("[name='naslov']")[0].scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+
+  $("#odabrani_korisnici").empty();
+  $("#nesacuvani_odabrani_zainteresovani_korisnici").empty();
+
+  $("#screenshot_list").addClass("home_page");
+  $("#screenshot_tabela").addClass("home_page");
+
+  function getKorisniciZainteresovaniZaMojeSmene() {
+    $.ajax({
+      type: "post",
+      url: "php/get_korisnici_zainteresovani_za_moje_smene.php",
+      data: "",
+      processData: false, // Add this
+      contentType: false,
+      success: function (response) {
+        var values = JSON.parse(response);
+        $("#odabrani_korisnici").html("");
+
+        if (values.debug) alert(values.debug);
+        if (values.html) {
+          $("#ponudjeni_korisnici").html("");
+          $("#odabrani_korisnici").html(values.html);
+        }
+        if (values.error) alert(values.error);
+      },
+    });
+  }
+
+  function getKorisnici() {
+    var ime = $("#ime_korisnika").val();
+    if (ime === "" || ime === false || ime === null) {
+      $("#ponudjeni_korisnici").html("");
+      alert("Unesi ime ili prezime korisnika.");
+      $("#ponudjeni_korisnici").html("");
+      $("#content_korisnici").css("display", "none");
+      return;
+    }
+    var formdata = new FormData();
+    formdata.append("first_or_last_name", ime);
+
+    $.ajax({
+      type: "post",
+      url: "php/get_search_korisnici_prema_imenu_ili_prezimenu.php",
+      data: formdata,
+      processData: false, // Add this
+      contentType: false,
+      success: function (response) {
+        $("#content_korisnici").css("display", "none");
+        var values = JSON.parse(response);
+        if (values.debug) alert(values.debug);
+        if (values.html) {
+          $("#ponudjeni_korisnici").html("");
+          $("#ponudjeni_korisnici").html(values.html);
+          $("#content_korisnici").css("display", "block");
+        }
+        if (values.error) alert(values.error);
+      },
+    });
+  }
+
+  getKorisniciZainteresovaniZaMojeSmene();
+
+  $("body").on("input", "#ime_korisnika", function () {
+    getKorisnici();
+  });
+
+  $("body").off("click", "[name='korisnik']");
+  $("body").on("click", "[name='korisnik']", function () {
+    // $("#odabrani_korisnici").append(
+    //      "<li class='label-color-normal nesacuvani' style='color: #ff00b7' korisnikid='"+$(this).attr("id")+"'>" + $(this).text() + "<img  name='zainteresovani_delete' style='display: inline; margin-left: 50px;' korisnikid='"+$(this).attr("id")+"' src='icons/x_purple_2.png' width='25' /></li>");
+    $("#content_korisnici").css("display", "none");
+    $("#ponudjeni_korisnici").html("");
+    $("#ime_korisnika").val("");
+
+    $("#nesacuvani_odabrani_zainteresovani_korisnici").append(
+      "<li class='nesacuvani-korisnici label-color-normal' style='color: #ff00b7' korisnikid='" +
+        $(this).attr("id") +
+        "'>" +
+        $(this).text() +
+        "<img name='zainteresovani_delete' korisnikname = '" +
+        $(this).text() +
+        "' korisnikid='" +
+        $(this).attr("id") +
+        "' src='icons/x_pink_2.png' width='25' style='margin-left: 10px;'></li>"
+    );
+    //console.log('id:', this.id, 'text:', $(this).text(), 'val:', $(this).val(), '#list exists:', $('#nesacuvani_odabrani_zainteresovani_korisnici').length);
+  });
+
+  $("body").off("click", "#sacuvaj_zainteresovane");
+  $("body").on("click", "#sacuvaj_zainteresovane", function () {
+    var zainteresovani = new Array();
+    //children mora jer je odabrani_korisnici ul.
+    $("#nesacuvani_odabrani_zainteresovani_korisnici")
+      .children()
+      .each(function () {
+        var zainteresovaniid = $(this).attr("korisnikid");
+        zainteresovani.push(zainteresovaniid);
+      });
+
+    var formdata = new FormData();
+    //append each item from zainteresovani, with keys named item_1, item_2,...
+    zainteresovani.forEach(function (item, index) {
+      formdata.append("item_" + index, item);
+    });
+
+    $.ajax({
+      type: "post",
+      url: "php/dodaj_zainteresovane_korisnike.php",
+      data: formdata,
+      processData: false,
+      contentType: false,
+      success: function (response) {
+        getKorisniciZainteresovaniZaMojeSmene();
+        $("#nesacuvani_odabrani_zainteresovani_korisnici").empty();
+        $(document).one("ajaxStop", function () {
+          removeClassNesacuvaniFromAllLiOdabrani();
+        });
+      },
+    });
+  });
+
+  function removeClassNesacuvaniFromAllLiOdabrani() {
+    $("#odabrani_korisnik")
+      .children()
+      .each(function () {
+        $(this).removeClass("nesacuvani");
+      });
+  }
+
+  //Remove nesacuvani_odabrani_korisnik
+  $("body").on(
+    "click",
+    "#nesacuvani_odabrani_zainteresovani_korisnici img[name='zainteresovani_delete']",
+    function () {
+      var forRemovalName = $(this).attr("korisnikname");
+      $("#nesacuvani_odabrani_zainteresovani_korisnici li")
+        .filter(function () {
+          return $(this).text().trim() === forRemovalName;
+        })
+        .remove();
+    }
+  );
+
+  // $("body").on("click", "#odabrani_korisnici .nesacuvani img[name='zainteresovani_delete']",  function () {
+  //     console.log("Handler nsesacuvani fired");
+  //     console.log("Nesacuvani: " + $(this).attr("korisnikid"));
+  //     var nesacuvani_korisnikid = $(this).attr("korisnikid");
+  //     $("#odabrani_korisnici").find("li[korisnikid='" + nesacuvani_korisnikid + "']").remove();
+  //     $("#nesacuvani_odabrani_zainteresovani_korisnici").find("li[korisnikid='" + nesacuvani_korisnikid + "']").remove();
+  // });
+
+  var zainteresovani_id = -1;
+  var korisnik_za_zabranu = "";
+  $("body").on(
+    "click",
+    "#odabrani_korisnici >li:not(.nesacuvani) > img[name='zainteresovani_delete']",
+    function () {
+      //if ($(this).closest("li").hasClass("nesacuvani")) return;
+      //console.log("Handler sacuvani fired");
+      zainteresovani_id = $(this).attr("korisnikid");
+      korisnik_za_zabranu = $(this).parent().text();
+
+      $("#dialog_poruka").load("html/poruka.html", function () {
+        $("#firstname_lastname_username").text(korisnik_za_zabranu);
+      });
+
+      //  $.ajax({
+      //         type: "post",
+      //         url: "php/zabrani_pristup_zainteresovanom_korisniku.php",
+      //         data: "zainteresovani_id="+zainteresovani_id,
+      //         success: function (response) {
+
+      //             $("#dialog_poruka").empty();
+      //             getKorisniciZainteresovaniZaMojeSmene();
+      //             $(document).one("ajaxStop", function () {
+      //                 getNesacuvaniZainteresovaniKorisnici();
+      //             });
+      //            // showAllOdabraniKorisnici();
+      //             $("#dialog_poruka").empty();
+      //         }
+      //     });
+    }
+  );
+
+  $("body").on("click", "#da_izbrisi", function () {
+    $.ajax({
+      type: "post",
+      url: "php/zabrani_pristup_zainteresovanom_korisniku.php",
+      data: "zainteresovani_id=" + zainteresovani_id,
+      success: function (response) {
+        $("#dialog_poruka").empty();
+        getKorisniciZainteresovaniZaMojeSmene();
+        // $(document).one("ajaxStop", function () {
+        //     getNesacuvaniZainteresovaniKorisnici();
+        // });
+        // showAllOdabraniKorisnici();
+        $("#dialog_poruka").empty();
+      },
+    });
+  });
+
+  $("body").on("click", "#ne_izbrisi", function () {
+    $("#dialog_poruka").empty();
+  });
+
+  // function getNesacuvaniZainteresovaniKorisnici() {
+  //   $('#nesacuvani_odabrani_zainteresovani_korisnici')
+  //     .find('li') // or just 'li' or 'li[korisnikid]'
+
+  // }
+
+  // function getNesacuvaniZainteresovaniKorisnici() {
+  //   $('#nesacuvani_odabrani_zainteresovani_korisnici')
+  //     .find('li') // or just 'li' or 'li[korisnikid]'
+  //     .clone(true)
+  //     .show()
+  //     .appendTo('#odabrani_korisnici');
+  // }
+
+  function getZahtevi() {
+    $.ajax({
+      type: "post",
+      url: "php/get_zahtevi_koji_su_stigli.php",
+      success: function (response) {
+        var values = JSON.parse(response);
+        if (values.debug) alert(values.debug);
+        if (values.html) {
+          $("#primljeni_zahtevi").html("");
+          $("#primljeni_zahtevi").html(values.html);
+        }
+        if (values.error) alert(values.error);
+      },
+    });
+  }
+  getZahtevi();
+</script>

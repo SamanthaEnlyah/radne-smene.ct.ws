@@ -1,0 +1,306 @@
+<link rel="stylesheet" href="css/prikaz_smena.css" />
+<script src="js/html2canvas.min.js"></script>
+<script src="js/css_style_calculations.js"></script>
+
+<h3 name="naslov" class="label-color" style="margin-top: 10px">
+  IZVEŠTAJI IZ ARHIVE
+</h3>
+<div name="info">
+  <div id="info_izvestaji" class="info-izvestaji">
+    <div class="margin-lr">
+      <p id="close_info_izvestaji" class="fc-white" style="float: right">X</p>
+    </div>
+    <div class="card-view bg-pink">
+      <p class="fc-white fs-6 margin-lr">
+        U arhivi se nalaze sve unete smene. Ovde možete dobiti izveštaje vezane
+        za vremena, datume i tipove dana (Radni dan, Slobodan dan, opcioni
+        praznik, Praznik, Godišnji odmor i Bolovanje).
+      </p>
+      <p class="fc-white fs-6 margin-lr">
+        Odaberite datume i tip izveštaja. Kada kliknete na Primeni, izveštaj će
+        se prikazati na dnu strane.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="search" class="card-view d-flex">
+  <div style="margin: 0 auto">
+    <!-- <input class="form-control margin-t width"  type="text" id="pretraga_arhive" placeholder="Pretraga..."/> -->
+
+    <div id="izvestaji_arhiva">
+      <h4>Odabir datuma</h4>
+
+      <div>
+        <input id="datum" type="radio" name="filter" />
+        <label for="datum" class="radio-label">
+          <div class="filter-datum">
+            <div class="filter">
+              <h6 style="color: white">Datum:</h6>
+              <div style="display: flex; gap: 10px">
+                <fieldset class="inline mx-2 date-size">
+                  <input
+                    type="text"
+                    id="real_input_date"
+                    style="display: none"
+                  />
+                  <div
+                    id="calendar_trigger_date"
+                    class="form-control"
+                    style="height: 35px; width: 200px"
+                  ></div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div>
+        <input id="interval" type="radio" name="filter" />
+        <label for="interval" class="radio-label">
+          <div class="filter-datum">
+            <div class="filter">
+              <h6 style="color: white">Interval</h6>
+              <p style="text-align: center">
+                (uključuje početni i krajnji dan):
+              </p>
+              <div style="display: flex; gap: 10px">
+                <fieldset class="inline mx-2 date-size">
+                  <input
+                    type="text"
+                    id="real_input_date_od"
+                    style="display: none"
+                  />
+                  <div
+                    id="calendar_trigger_date_od"
+                    class="form-control"
+                    style="height: 35px"
+                  ></div>
+                </fieldset>
+                <fieldset class="inline mx-2 date-size">
+                  <input
+                    type="text"
+                    id="real_input_date_do"
+                    style="display: none"
+                  />
+                  <div
+                    id="calendar_trigger_date_do"
+                    class="form-control"
+                    style="height: 35px"
+                  ></div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div>
+        <input id="mesec_godina" type="radio" name="filter" />
+        <label for="mesec_godina" class="radio-label">
+          <div class="filter-mesec-godina">
+            <div id="content_mesec_godina" class="filter">
+              <h6 style="color: white">Mesec i godina:</h6>
+              <ul
+                id="data_mesec_godina"
+                style="list-style-type: none; margin-left: -40px"
+              ></ul>
+
+              <div style="margin-top: 10px; margin-left: 10px">
+                <img
+                  id="dodaj_mesec_godina"
+                  src="icons/plus_purple_2.png"
+                  width="30"
+                  style="display: inline"
+                />
+                <span class="label-color"><b> . . . </b></span>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <h4>Izveštaji</h4>
+      <div class="filter-pre-podne">
+        <div class="filter">
+          <span>Prepodne/Popodne</span>
+          <p>
+            <i>Broj prepodnevnih smena u odnosu na broj popodnevnih smena.</i>
+          </p>
+          <button class="form-control" id="vrati_izvestaj_odnos_pre_posle">
+            Primeni
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-po-podne"></div>
+
+      <div class="filter-kraj-smene-posle-10">
+        <div class="filter">
+          <span>Kraj smene u 22:30</span>
+          <p><i>Broj odrađenih smena čiji je kraj u 22:30.</i></p>
+          <button class="form-control" id="primeni_filter_kraj_smene">
+            Primeni
+          </button>
+        </div>
+      </div>
+
+      <!-- Koliko dana i koji su to dani je ostala do 22 -->
+      <div class="filter-22"></div>
+
+      <!-- koliko dana je radila od 7 -->
+      <div class="filter-7"></div>
+
+      <!-- Koliko sati je ukupno radila u odabranom periodu -->
+      <!-- period: od datuma do datuma -->
+      <div class="izvestaj-sati"></div>
+
+      <!-- Plata? koliko je zaradila ukupno u periodu od jednog datuma do drugog datuma -->
+      <div class="izvestaj-plata"></div>
+
+      <!-- Koliko je potrosila od jednog datuma do drugog datuma -->
+      <div class="filter-troskovi"></div>
+
+      <div class="filter-datum-od"></div>
+
+      <div class="filter-datum-do"></div>
+    </div>
+  </div>
+</div>
+
+<div class="results-filters card-view" id="filter_results">
+  <?php include("filtrirani_podaci_dan_u_nedelji.html"); ?>
+  <?php include("filtrirani_podaci_odnos_pre_posle_podne.html"); ?>
+  <!-- <?php include("filtrirani_podaci_nocna.html"); ?>      -->
+  <?php include("filtrirani_podaci_posle_10_uvece.html"); ?>
+  <!-- <?php include("filtrirani_podaci_ukupno_sati_nedeljno.html"); ?>       -->
+</div>
+
+<script>
+  if (getCookie("show_info") == "true") {
+    show_info_balloon("info_izvestaji");
+  } else if (getCookie("show_info") == "false") {
+    hide_all_info_balloons();
+  }
+
+  hide_info_balloon_callback("info_ikonice", function () {
+    $("[name='naslov']")[0].scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+
+  $("#rotateNotice").hide();
+
+  $("#screenshot_list").addClass("home_page");
+  $("#screenshot_tabela").addClass("home_page");
+
+  //DATE:
+  $("#calendar_trigger_date").on("click", function () {
+    $("#real_input_date")
+      .datepicker({
+        altField: "#real_input_date",
+        altFormat: "dd/mm/yy",
+        dateFormat: "dd/mm/yy",
+        firstDay: 1,
+        monthNames: [
+          "Januar",
+          "Februar",
+          "Mart",
+          "April",
+          "Maj",
+          "Jun",
+          "Jul",
+          "Avgust",
+          "Septembar",
+          "Oktobar",
+          "Novembar",
+          "Decembar",
+        ],
+        dayNamesMin: ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
+        onSelect: function (dateText) {
+          $("#calendar_trigger_date").text(dateText);
+        },
+      })
+      .datepicker("show");
+  });
+
+  $("#calendar_trigger_date_od").on("click", function () {
+    $("#real_input_date_od")
+      .datepicker({
+        altField: "#real_input_date_od",
+        altFormat: "dd/mm/yy",
+        dateFormat: "dd/mm/yy",
+        firstDay: 1,
+        monthNames: [
+          "Januar",
+          "Februar",
+          "Mart",
+          "April",
+          "Maj",
+          "Jun",
+          "Jul",
+          "Avgust",
+          "Septembar",
+          "Oktobar",
+          "Novembar",
+          "Decembar",
+        ],
+        dayNamesMin: ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
+        onSelect: function (dateText) {
+          $("#calendar_trigger_date_od").text(dateText);
+        },
+      })
+      .datepicker("show");
+  });
+
+  $("#calendar_trigger_date_do").on("click", function () {
+    $("#real_input_date_do")
+      .datepicker({
+        altField: "#real_input_date_do",
+        altFormat: "dd/mm/yy",
+        dateFormat: "dd/mm/yy",
+        firstDay: 1,
+        monthNames: [
+          "Januar",
+          "Februar",
+          "Mart",
+          "April",
+          "Maj",
+          "Jun",
+          "Jul",
+          "Avgust",
+          "Septembar",
+          "Oktobar",
+          "Novembar",
+          "Decembar",
+        ],
+        dayNamesMin: ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
+        onSelect: function (dateText) {
+          if ($("#real_input_date_od").val() != "") {
+          }
+          $("#calendar_trigger_date_do").text(dateText);
+        },
+      })
+      .datepicker("show");
+  });
+
+  // function setYearsFrom2000ToNow(){
+  //     $("#godine").empty();
+
+  //     var from = 2020;
+  //     var todays_year = new Date().getFullYear();
+
+  //     for(let i = from; i <= todays_year; i++){
+  //         var optionElement = document.createElement("option");
+  //         optionElement.setAttribute("value", i);
+  //         optionElement.innerHTML = i;
+  //         $("#godine").append(optionElement);
+  //     }
+
+  //     $("#godine").val(2025);
+  // }
+
+  //setYearsFrom2000ToNow();
+</script>

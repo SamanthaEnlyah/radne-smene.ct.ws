@@ -1,0 +1,135 @@
+
+
+        <div id='list_of_days_portrait'>
+        
+            <!-- <div id="info_arhiva" name="info">                                      
+                <div id="info_rotiranje">
+                    <div class="margin-lr">
+                        <p id="close_rotiranje" class="fc-white" style="float: right; margin: 5px 5px 5px 0 ;">X</p>
+                    </div>
+                    <div class="card-view bg-pink " style="padding: 10px;">
+                        <img src="icons/rotate_device_white.png" width="40" />
+                        <p class="fc-white fs-6" style="display: inline; margin: 5px 5px 5px 0;"> Rotirajte smartphone da biste videli podatke u tabeli.</p>
+                    </div>
+                </div> -->
+
+                
+            <!-- </div> -->
+
+
+            <div id="stampanje_lista">
+                <div class="card-view">
+                    <div class="header-list-portrait d-flex">
+                    
+                        <span style="margin-left: 10px;">
+                            <img src="../../icons/archive_left_arrow_purple_outlined.png" width="40" id="prethodna_nedelja" style="float: left; display: inline;" />
+                        </span>
+                        <div class="center">
+                            
+                            <h4 class="heading" >
+                                <pre id="datum_od_pre">Od: &nbsp; <span id="datum_od_lista"><?php echo $datumOd; ?></span></pre>
+                            </h4>
+                            <h4 class="heading" >
+                                <pre id="datum_do_pre">Do: &nbsp; <span id="datum_do_lista"><?php echo $datumDo; ?></span></pre>
+                            </h4>     
+                        </div>
+                        <span  style="margin-right: 10px;">
+                            <img src="icons/archive_right_arrow_purple_outlined.png" width="40" id="sledeca_nedelja" style="float: right; display: inline;" />   
+                        </span>  
+                    </div>
+                    
+                </div>
+            
+            
+                <ul class="card-view" style="list-style-type: none;"  name="prikaz-smena-lista">
+                    <li name="prikaz-smena-lista-arhiva-li">
+                        <span class="date" id="datumPon" name="short-date"><?php echo $datumPonF; ?></span>
+                        <span class="day-name"><b>Ponedeljak:</b></span>
+                        <span id="vremePon" class="m-l"><?php echo $vremena[0]; ?></span>
+                    </li>
+                    <li name="prikaz-smena-lista-arhiva-li">
+                        <span class="date" id="datumUto" name="short-date"><?php echo $datumUtoF; ?></span>
+                        <span class="day-name"><b>Utorak:</b></span>
+                        <span id="vremeUto" class="m-l"><?php echo $vremena[1]; ?></span>
+                    </li>
+                    <li name="prikaz-smena-lista-arhiva-li">
+                        <span class="date" id="datumSre" name="short-date"><?php echo $datumSreF; ?></span>
+                        <span class="day-name"><b>Sreda:</b></span>
+                        <span id="vremeSre" class="m-l"><?php echo $vremena[2]; ?></span>
+                    </li>
+                    <li name="prikaz-smena-lista-arhiva-li">
+                        <span class="date" id="datumCet" name="short-date"><?php echo $datumCetF; ?></span>
+                        <span class="day-name"><b>Četvrtak:</b></span>
+                        <span id="vremeCet" class="m-l"><?php echo $vremena[3]; ?></span>
+                    </li>
+                    <li name="prikaz-smena-lista-arhiva-li">
+                        <span class="date" id="datumPet" name="short-date"><?php echo $datumPetF; ?></span>
+                        <span class="day-name"><b>Petak:</b></span>
+                        <span id="vremePet" class="m-l"><?php echo $vremena[4]; ?></span>
+                    </li>
+                    <li name="prikaz-smena-lista-arhiva-li">
+                        <span class="date" id="datumSub" name="short-date"><?php echo $datumSubF; ?></span>
+                        <span class="day-name"><b>Subota:</b></span>
+                        <span id="vremeSub" class="m-l"><?php echo $vremena[5]; ?></span>
+                    </li>
+                    <li name="prikaz-smena-lista-arhiva-li">
+                        <span class="date" id="datumNed" name="short-date"><?php echo $datumNedF; ?></span>
+                        <span class="day-name"><b>Nedelja:</b></span>
+                        <span  id="vremeNed" class="m-l"><?php echo $vremena[6]; ?></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id='table_of_days_landscape' class="card-view">
+            <table class="shift-table" id="stampanje_tabela">
+                <thead>
+                    <th colspan="7">
+                        <div id="header-arhiva" style="height: 40px !important;">
+                            <span style="margin-left: 10px;">
+                                <img src="icons/archive_left_arrow_purple_outlined.png" width="30" id="prethodna_nedelja_tabela" style="float: left; display: inline; " />
+                            </span>
+                            <pre id="datum_od_pre" style="display: inline; ">Datum od: &nbsp;<span id="datum_od_tabela"><?php echo $datumOd; ?></span> &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp; Datum do:&nbsp; <span id="datum_do_tabela"><?php echo $datumDo; ?></span></pre>
+                            
+                            <span  style="margin-right: 10px;">
+                                <img src="icons/archive_right_arrow_purple_outlined.png" width="30" id="sledeca_nedelja_tabela" style="float: right; display: inline; "  />   
+                            </span>  
+                        </div>
+                    </th>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td><b>Ponedeljak</b></td>
+                        <td><b>Utorak</b></td>
+                        <td><b>Sreda</b></td>
+                        <td><b>Četvrtak</b></td>
+                        <td><b>Petak</b></td>
+                        <td><b>Subota</b></td>
+                        <td><b>Nedelja</b></td>
+                    </tr>
+                    <tr>
+                        <td name="date-short-tabela-arhiva" id="Pon"><b id="datumPonTable"><?php echo $datumPonF; ?></b></td>
+                        <td name="date-short-tabela-arhiva" id="Uto"><b id="datumUtoTable"><?php echo $datumUtoF; ?></b></td>
+                        <td name="date-short-tabela-arhiva" id="Sre"><b id="datumSreTable"><?php echo $datumSreF; ?></b></td>
+                        <td name="date-short-tabela-arhiva" id="Cet"><b id="datumCetTable"><?php echo $datumCetF; ?></b></td>
+                        <td name="date-short-tabela-arhiva" id="Pet"><b id="datumPetTable"><?php echo $datumPetF; ?></b></td>
+                        <td name="date-short-tabela-arhiva" id="Sub"><b id="datumSubTable"><?php echo $datumSubF; ?></b></td>
+                        <td name="date-short-tabela-arhiva" id="Ned"><b id="datumNedTable"><?php echo $datumNedF; ?></b></td>
+                    </tr>
+                    <tr>
+                        <td name="vremena_tabela" id='vremePonTable'><?php echo $vremena[0]; ?></td>
+                        <td name="vremena_tabela" id='vremeUtoTable'><?php echo $vremena[1]; ?></td>
+                        <td name="vremena_tabela" id='vremeSreTable'><?php echo $vremena[2]; ?></td>
+                        <td name="vremena_tabela" id='vremeCetTable'><?php echo $vremena[3]; ?></td>
+                        <td name="vremena_tabela" id='vremePetTable'><?php echo $vremena[4]; ?></td>
+                        <td name="vremena_tabela" id='vremeSubTable'><?php echo $vremena[5]; ?></td>
+                        <td name="vremena_tabela" id='vremeNedTable'><?php echo $vremena[6]; ?></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="nedeljaid" nedelja_id='<?php echo $id; ?>'></div>
+            </div>
+        </div>

@@ -1,0 +1,148 @@
+#ui-datepicker-div {
+  background: #f4f0fa;
+  border: 2px solid #b49dd1;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(120, 85, 160, 0.2);
+  font-family: 'Segoe UI', 'Georgia', serif;
+  padding: 10px;
+  z-index: 9999;
+}
+
+/* Header with month and year */
+.ui-datepicker-header {
+  background-color: #c6b2e0;
+  color: #4b3172;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* Day names */
+.ui-datepicker th {
+  color: #5e438f;
+  padding: 6px;
+  font-size: 14px;
+}
+
+/* Date cells */
+.ui-datepicker td a {
+  color: #7428d1;
+  background: #fff;
+  border: 1px solid transparent;
+  padding: 6px 0;
+  text-align: center;
+  display: block;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.ui-datepicker td a:hover {
+  background-color: #d7c5ee;
+  color: #3b2159;
+  border-color: #b49dd1;
+}
+
+/* Selected date */
+.ui-datepicker td .ui-state-active {
+  background-color: #a984d6;
+  color: white;
+  border-color: #6b4aa7;
+}
+
+/* Make today's date match the purple theme */
+.ui-datepicker-today a.ui-state-highlight {
+  background-color: #a984d6 !important;
+  color: white !important;
+  border-color: #6b4aa7 !important;
+  box-shadow: inset 0 0 6px rgba(107, 74, 167, 0.3);
+}
+
+.ui-datepicker-current-day .ui-state-active{
+  background-color: #7131c0 !important;
+  color: white !important;
+  border-color: #2d0647 !important;
+  box-shadow: inset 0 0 6px rgba(107, 74, 167, 0.3);
+}
+
+
+/* CUSTOM ARROWS TURNED INTO GLYPHS */
+/* Hide default arrows */
+/* .ui-datepicker .ui-datepicker-prev span,
+.ui-datepicker .ui-datepicker-next span {
+  background-image: none !important;
+  text-indent: 0;
+} */
+
+/* Custom glyph containers */
+/* .ui-datepicker .ui-datepicker-prev,
+.ui-datepicker .ui-datepicker-next {
+  position: absolute;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  background-color: #a984d6;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 24px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(107, 74, 167, 0.4);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+} */
+
+/* Hover sparkle */
+/* .ui-datepicker .ui-datepicker-prev:hover,
+.ui-datepicker .ui-datepicker-next:hover {
+  background-color: #6b4aa7;
+} */
+
+/* Positioning */
+/* .ui-datepicker .ui-datepicker-prev {
+  left: 10px;
+}
+.ui-datepicker .ui-datepicker-next {
+  right: 10px;
+} */
+/* END GLYPHS */
+
+/* DAYS NO BACKGROUND */
+/* Remove background and borders from all regular dates */
+.ui-datepicker td a {
+  background: transparent !important;
+  border: none !important;
+  color: #522386 !important; /* Adjust to match your theme */
+  padding: 6px 0;
+  text-align: center;
+  display: block;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect (optional — remove if you want none)
+.ui-datepicker td a:hover {
+  color: #6b4aa7 !important;
+} */
+
+/* Selected date styling (optional if you're not selecting dates) */
+/* .ui-datepicker td .ui-state-active {
+  background-color: #a984d6 !important;
+  color: white !important;
+  border-radius: 50%;
+} */
+
+/* Today's date highlight */
+.ui-datepicker-today .ui-state-highlight {
+  background-color: #d5c3ee !important;
+  color: #4b3172 !important;
+  border-radius: 50%;
+}
+
+.ui-datepicker td.ui-state-disabled {
+  background: rgba(150, 130, 190, 0.2); /* soft lilac */
+  color: #7e4ac7; /* purple */
+  font-style: italic;
+  cursor: not-allowed;
+}

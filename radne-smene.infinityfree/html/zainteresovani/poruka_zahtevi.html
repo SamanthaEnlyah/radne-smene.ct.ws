@@ -1,0 +1,52 @@
+<style>
+    .dialog {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1000; /* ensures it stays above other content */
+        width: 400px;
+        max-width: 90vw;
+        padding: 1.5em;        
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        border-radius: 8px;
+    }
+</style>
+<div id="ukloni_zainteresovane_korisnike_dialog" 
+    class="card-view bg-pink dialog" 
+    style="display: block; position: fixed; font-size: medium; padding: 15px; color: white; width: 350px; height: fit-height;  ">
+    <div>
+        <p style="font-size: large;">
+            Da li želiš da odustaneš od zahteva da korisnik <span id="korisnik_ime_prezime" ></span> podeli smene sa tobom?<br>        
+        </p>
+        
+        <div style="margin-bottom: 20px;">
+            <span id="ne_izbrisi" style="float: left; font-size: 20px; padding: 10px; cursor: pointer;"><b>Ne</b></span><span id="da_izbrisi" style="float: right; font-size: 20px;  padding: 10px; cursor: pointer;"><b>Da</b></span>
+        </div>
+    </div>
+</div>
+
+<script>
+// var width = Math.round(window.innerWidth);
+// var height = Math.round(window.innerHeight);
+
+
+$("body").on("click", "#da_izbrisi", function(){
+        var zaposleni_id = $(this).attr("zaposleni_id");
+
+        $.ajax({
+            type: "post",
+            url: "php/zainteresovani/izbrisi_zahtev.php",
+            data: "zaposleni_id="+zaposleni_id,
+            success: function (response) {
+            
+                $("#dialog_poruka").empty();
+                getZahtevi();
+            }
+        });
+    });
+
+    $("body").on("click", "#ne_izbrisi", function(){
+        $("#dialog_poruka").empty();
+    });
+</script>

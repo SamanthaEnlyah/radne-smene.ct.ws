@@ -1,0 +1,231 @@
+
+    <meta charset="UTF-8">
+    <title>Weekly Shifts Bulletin Board</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #f3e6ff;
+            
+            margin: 0;
+            padding: 0;
+        }
+        .board-portrait {
+            background: #a259e6;
+            margin: 40px auto;
+            padding: 40px 30px 30px 30px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(80, 0, 120, 0.18);
+            max-width: 700px;
+            position: relative;
+        }
+
+         .board-landscape {
+            background: #a259e6;
+            margin: 40px auto;
+            padding: 20px 15px 15px 15px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(80, 0, 120, 0.18);
+            max-width: 95vw;
+            position: relative;
+        }
+
+        .pin {
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle at 10px 10px, #fff 60%, #a259e6 100%);
+            border-radius: 50%;
+            border: 4px solid #7c3aed;
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 8px #7c3aed88;
+            z-index: 2;
+        }
+        .user-title {
+            text-align: center;
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* PORTRAIT */
+        .week-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+        }
+        .week-table th, .week-table td {
+            padding: 12px 16px;
+            text-align: center;
+            border-radius: 12px;
+        }
+        .week-table th {
+            background: #760ccc;
+            color: #fff;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .week-table td {
+            background: #e9d5ff;
+            color: #6f2fa3;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 2px 8px #a259e622;
+        
+        }
+        /* END PORTRAT */
+
+        /* LANDSCAPE */
+        .week-table-landscape {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 5px 5px;
+            table-layout: fixed;
+        }
+        .week-table-landscape th, .week-table-landscape td {
+          
+            text-align: center;
+            border-radius: 12px;
+        }
+        .week-table-landscape th {
+            padding: 12px 16px;
+            background: #760ccc;
+            color: #fff;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            
+        }
+        .week-table-landscape td {
+            background: #ecd5ff;
+            color: #6f2fa3;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 2px 8px #a259e622;      
+        }
+
+        .date-tabla-land{
+            padding-top:6px;
+            padding-bottom:6px;
+        } 
+
+        .start-time-tabla-land{
+            padding-top:2px;
+            padding-bottom:2px;
+            background-color: #ff00bf !important;  
+        }
+
+        .end-time-tabla-land{
+            padding-top:2px;
+            padding-bottom:2px;
+            color: #ffffff !important;
+            background-color: #ff0fc3 !important;  
+        }
+        /* END LANDSCAPE */
+
+        @media (max-width: 600px) {
+            .board-portarit {
+                padding: 20px 5px 20px 5px;
+            }
+            
+            .board-landscape {
+                padding: 10px 5px 10px 5px;
+            }
+            .week-table th, .week-table td {
+                padding: 8px 4px;
+                font-size: 0.95rem;
+            }
+            .user-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 
+    <div id="info_tabla" class="info-tabla card-view bg-pink">
+        <div class="margin-lr">
+            <p id="close_tabla" class="fc-white" style="float: right; margin: 5px 5px 5px 0 ; margin-top: -10px;">X</p>
+            <br>
+        </div>
+        <div class="" style="padding: 10px; margin-top: -10px;">
+            <div class="fc-white fs-6" style="display: inline; margin: 5px 5px 5px 0; font-size:small; color: white;">
+                <p style="text-align: justify;">
+                    Tabla služi za prikaz smena koje želite da vidite brzo.
+                    <br>
+                    Da ne biste stalno morali da pretražujete smene koje vas zanimaju, možete ih zakačiti na vašu
+                    tablu. Na taj način ćete uvek imati brz pristup smenama koje želite da vidite.
+                    <br>Idite na stranicu Sve smene, pronađite smenu koja vas zanima i kliknite na dugme "Zakači na tablu".
+                    Zatim kliknite na dugme Tabla i videćete sve smene koje ste zakačili.
+                    <br>
+                    Dugme "Zakači na tablu" izgleda ovako: &nbsp;&nbsp;&nbsp;<img src="icons/pin_pink_7.png" width="30px" />
+                </p>
+            </div>
+        </div>
+    </div> -->
+
+
+
+    
+    <h4 name="naslov" style="padding: 10px; background-color: #8134c9; color: white;">SMENE KORISNIKA KOJE PRATITE</h4>
+
+    <div id="korisnici_koje_pratim" style="list-style-type: none;">
+
+    </div>
+
+    <div class="board-portrait">
+
+        
+    </div>
+
+    <div class="board-landscape">
+        
+    </div>
+</body>
+
+
+<script>
+     if (getCookie("show_info") == "true") {
+        show_info_balloon("info_");
+    } 
+    else 
+    if(getCookie("show_info") == "false") {
+         hide_all_info_balloons();
+    }
+
+    hide_info_balloon_callback("info_cards", function(){
+        $("[name='naslov']")[0].scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+    
+
+    $("body").on("click", ".pin",function(){
+        toggleWeekTable($(this));
+    });
+
+    getKorisniciKojePratim();
+    function getKorisniciKojePratim(){
+        $.ajax({
+            type: "post",
+            url: "php/zainteresovani/get_korisnici_koji_mi_dele_smene.php",        
+            success: function(response){
+                var values = JSON.parse(response);
+                $("#korisnici_koje_pratim").html("");
+
+                if(values.debug) alert(values.debug);
+                if(values.html) {
+                    $("#korisnici_koje_pratim").html(values.html);
+                }
+                if(values.error) alert(values.error);
+            }
+        });
+}
+
+    function toggleWeekTable(pin) {
+        const table = pin.next().next();
+        table.slideToggle();
+    }
+</script>

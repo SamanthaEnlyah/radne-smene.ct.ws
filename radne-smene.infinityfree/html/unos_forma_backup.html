@@ -1,0 +1,263 @@
+<!-- OVO JE PRETHODNA VERZIJA UNOSA SMENA. 
+ DA BI SE VRATILI NA OVU VERZIJU, POTREBNO JE SKLONITI KOMENTARE
+ U events.js FAJLU KOJI IDU OD "START SMENE BACKUP" DO "END SMENE BACKUP" -->
+<?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (!isset($_SESSION['username'])){
+        exit();
+    }
+?>
+
+
+<div class="form">
+    <div class="card-view">
+        <h3 style="text-align: center;" >Interval vremena</h3>
+        
+        <div style="text-align: center;">
+
+            <fieldset class="d-flex">
+                <div class="center ">
+                    <input type="text" id="real_input_date" style="display:none;" >
+                    <div id="calendar_trigger_date" class="form-control  label-color calendar-trigger" >
+                        <img src="icons/calendar_purple_2.png" width="30px" style="margin-top:-5px;"/>
+                        Otvori kalendar i odaberi dan. 
+                    </div>
+                    <div class="form-control label-color calendar-info">Aplikacija ce popuniti datume za prethodni ponedeljak i sledecu nedelju.</div>
+                </div>
+            </fieldset>
+
+            <fieldset class="inline mx-2 date-size">
+                <label for="real_input_date_from" class="form-control label-color" style="margin-bottom: 5px;"><b>Datum od:</b></label>
+                <!-- <input type="text" id="real_input_date_from" style="display:none;" >-->
+                <div id="calendar_trigger_date_from" class="form-control label-color" style="height: 30px; "></div> 
+                
+            </fieldset>
+
+
+            <fieldset class="inline mx-2 date-size">
+                <label for="real_input_date_to" class="form-control label-color" style="margin-bottom: 5px;"><b>Datum do:</b></label>
+                <!-- <input type="text" id="real_input_date_to" style="display:none;" >-->
+                <div id="calendar_trigger_date_to" class="form-control label-color" style="height: 30px;"></div> 
+               
+            </fieldset>
+        </div>
+    </div>
+    <div class="card-view">
+        <div class="d-flex">
+            <div class="center" style="margin-top: -30px;">
+                <table>
+                    <thead>
+                        <td><h6>Datum</h6></td>
+                        <th style="width: 100px; text-align: center;"><h6>Dan u nedelji</h6></th>
+                        <th style="width: 100px;">
+                            <h6>Smena</h6>
+                            <p class="label-color"><h6>(od - do časova)</h6></p>
+                        </th>                    
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><span class="label-color" id="datumPon" name="datum"></span></td>
+                            <td><label style="display: inline-block; width: 120px; text-align: center;" class="form-control inline label-color">Ponedeljak:</label></td>
+                            <td>
+                                <input id="vremePonOd" class="form-control inline text-size" name="smena" type="text"/>
+                                <p id="smene_pon" name="vremena" style="display: none"></p>
+                            </td>
+
+                             <td>
+                                <input id="vremePonDo" class="form-control inline text-size" name="smena" type="text"/>
+                                <p id="smene_pon" name="vremena" style="display: none"></p>
+                            </td>
+                            
+                        </tr>
+                        <tr>
+                            <td><span class="label-color" name="datum"></span></td>
+                            <td><label style="display: inline-block; width: 120px; text-align: center;" class="form-control inline label-color">Utorak:</label></td>
+                            <td>
+                                <input id="vremeUto" class="form-control inline text-size" name="smena"  type="text"/>
+                                <p id="smene_uto" name="vremena" style="display: none"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="label-color" name="datum"></span></td>
+                            <td><label style="display: inline-block; width: 120px; text-align: center; "  class="form-control inline label-color">Sreda:</label></td>
+                            <td>
+                                <input id="vremeSre" class="form-control inline text-size" name="smena"  type="text"/>
+                                <p id="smene_sre" name="vremena" style="display: none"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="label-color" name="datum"></span></td>
+                            <td><label style="display: inline-block; width: 120px; text-align: center;"  class="form-control inline label-color">Četvrtak:</label></td>
+                            <td>
+                                <input id="vremeCet" class="form-control inline text-size" name="smena"  type="text"/>
+                                <p id="smene_cet" name="vremena" style="display: none"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="label-color" name="datum"></span></td>
+                            <td><label style="display: inline-block; width: 120px; text-align: center;"  class="form-control inline label-color">Petak:</label></td>
+                            <td>
+                                <input id="vremePet" class="form-control inline text-size" name="smena"  type="text"/>
+                                <p id="smene_pet" name="vremena" style="display: none"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="label-color" name="datum"></span></td>
+                            <td><label style="display: inline-block; width: 120px; text-align: center;"  class="form-control inline label-color">Subota:</label></td>
+                            <td>
+                                <input id="vremeSub" class="form-control inline text-size" name="smena"  type="text"/>
+                                <p id="smene_sub" name="vremena" style="display: none"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="label-color" name="datum"></span></td>
+                            <td><label style="display: inline-block; width: 120px; text-align: center;"  class="form-control inline label-color">Nedelja:</label></td>
+                            <td>
+                                <input id="vremeNed" class="form-control inline text-size" name="smena"  type="text"/>
+                                <p id="smene_ned" name="vremena" style="display: none"></p>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            <div class="form-control button purple-button m-auto" id="dodaj_smene">Dodaj smene</div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>   
+
+    // function getPreviousOrTodayMonday(date) {
+    //     const day = date.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    //     const offset = day === 0 ? 6 : day - 1; // Sunday → 6, Monday → 0
+    //     const monday = new Date(date);
+    //     monday.setDate(date.getDate() - offset);
+    //     return monday;
+    // }
+        
+    // function getNextOrTodaySunday(date) {
+    //     const day = date.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    //     const offset = day === 0 ? 0 : 7 - day;
+    //     const monday = new Date(date);
+    //     monday.setDate(date.getDate() + offset);
+    //     return monday;
+    // }
+
+    // function parseDMY(dateText) {
+    //     const [day, month, year] = dateText.split('/');
+    //     return new Date(`${year}-${month}-${day}`);
+    // }
+
+    // function getNextDate(date) {
+    //     const nextDate = new Date(date);  
+    //     nextDate.setDate(nextDate.getDate() + 1);
+    //     return nextDate;
+    // }
+
+    // function postaviDatume(ponedeljak){
+    //     var datum = ponedeljak;
+    //     $("[name='datum']").each(function(){
+    //         var prikaz = formatirajDatumZaPrikaz(datum);
+    //         $(this).html(prikaz);
+    //         datum = getNextDate(datum);
+    //     });
+    // }
+
+    // function formatirajDatumZaPrikaz(datum){
+    //     var prikaz = datum.getDate() + ". " + (toMesecNaSrpskom(datum.getMonth()+1));
+    //     return prikaz;
+    // }
+
+    // $("#calendar_trigger_date").on("click", function() {
+
+    //     $("#real_input_date").datepicker({
+    //         altField: "#real_input_date",
+    //         altFormat: "dd/mm/yy",
+    //         dateFormat: "dd/mm/yy",
+    //         firstDay: 1,
+    //         monthNames: ["Januar", "Februar", "Mart", "April", "Maj", "Jun", "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"],
+    //         dayNamesMin: ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
+    //         beforeShowDay: function(date) {
+    //             const formatted = $.datepicker.formatDate("dd/mm/yy", date);
+    //             return [!disabledDates.includes(formatted)];
+    //         },
+    //         onSelect: function (dateText) {
+                
+    //             var dateForDateObject = parseDMY(dateText);
+    //             var date = new Date(dateForDateObject);
+         
+
+    //             var monday = getPreviousOrTodayMonday(date);
+    //             var sunday = getNextOrTodaySunday(date);
+
+    //             postaviDatume(monday);
+
+    //             // $(function() {
+    //             //     const monday = getPreviousOrTodayMonday(date);
+    //             //     $("#datepicker").datepicker({
+    //             //         dateFormat: "dd/mm/yy",
+    //             //         defaultDate: monday
+    //             //     }).datepicker("setDate", monday);
+    //             // });
+                
+
+    //             $("#calendar_trigger_date_from").text(monday.getDate() + "/" + (monday.getMonth()+1) + "/" + monday.getFullYear());
+    //             $("#calendar_trigger_date_to").text(sunday.getDate() + "/" + (sunday.getMonth()+1) + "/" + sunday.getFullYear());
+    //         }
+    //     }).datepicker("show");
+    // });
+
+
+    //DATE FROM:
+    // $("#calendar_trigger_date_from").on("click", function() {
+
+    //     $("#real_input_date_from").datepicker({
+    //         altField: "#real_input_date_from",
+    //         altFormat: "dd/mm/yy",
+    //         dateFormat: "dd/mm/yy",
+    //         firstDay: 1,
+    //         monthNames: ["Januar", "Februar", "Mart", "April", "Maj", "Jun", "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"],
+    //         dayNamesMin: ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
+    //         onSelect: function (dateText) {
+    //             $("#calendar_trigger_date_from").text(dateText);
+    //         }
+    //     }).datepicker("show");
+    // });
+    // //END DATE FROM
+
+    // //DATE TO:
+    //   $("#calendar_trigger_date_to").on("click", function() {
+    
+    //     $("#real_input_date_to").datepicker({
+    //         altField: "#real_input_date_to",
+    //         altFormat: "dd/mm/yy",
+    //         dateFormat: "dd/mm/yy",
+    //         firstDay: 1,
+    //         monthNames: ["Januar", "Februar", "Mart", "April", "Maj", "Jun", "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"],
+    //         dayNamesMin: ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
+    //         onSelect: function (dateText) {
+    //             $("#calendar_trigger_date_to").text(dateText);
+    //         }
+    //     }).datepicker("show");
+    // });
+    //END DATE TO
+
+// insertTestData();
+    
+function insertTestData() {
+    $("#vremePon").val("OFF");
+    $("#vremeUto").val("7:00 - 14:00");
+    $("#vremeSre").val("8:00 - 12:00");
+    $("#vremeCet").val("9:00 - 14:00");
+    $("#vremePet").val("10:00 - 16:00");
+    $("#vremeSub").val("16:00 - 22:00");
+    $("#vremeNed").val("18:00 - 22:30");
+}
+    
+</script>

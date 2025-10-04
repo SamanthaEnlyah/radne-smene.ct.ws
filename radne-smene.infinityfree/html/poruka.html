@@ -1,0 +1,50 @@
+<style>
+    .dialog {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1000; /* ensures it stays above other content */
+        width: 400px;
+        max-width: 90vw;
+        padding: 1.5em;        
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        border-radius: 8px;
+    }
+</style>
+<div id="ukloni_zainteresovane_korisnike_dialog" 
+    class="card-view bg-pink dialog" 
+    style="display: block; position: fixed; font-size: medium; padding: 15px; color: white; width: 350px; height: 285px;  ">
+    <div >
+        <p style="font-size: large;">
+            Da li želiš da prestaneš da deliš smene sa korisnikom:<br>
+        <span id="firstname_lastname_username" style="margin-top: 25px;"> </span><br>?
+        </p>
+        
+        <p>
+            <i>Ako klikneš Da, odabrani korisnik neće više dobijati obaveštenja (notifikacije) o tvojim novim smenama.
+                Takođe neće više videti ni tvoje protekle smene.
+            </i>
+        </p>
+        <div>
+            <span id="ne_izbrisi" style="float: left; font-size: 20px; padding: 10px;"><b>Ne</b></span><span id="da_izbrisi" style="float: right; font-size: 20px;  padding: 10px;"><b>Da</b></span>
+        </div>
+    </div>
+</div>
+
+<script>
+// //top: calc(50vh-80px);  left: calc(50vw-100px);
+var width = Math.round(window.innerWidth);
+var height = Math.round(window.innerHeight);
+
+//ovo je bilo aktivno
+// $("#ukloni_zainteresovane_korisnike_dialog").css("top", (height*1.5-100) + "px");
+// $("#ukloni_zainteresovane_korisnike_dialog").css("left", (width/2-170) + "px");
+
+// var top = $("#content_odabrani_korisnici").css("top");
+// var left = $("#content_odabrani_korisnici").css("left");
+
+// $("#ukloni_zainteresovane_korisnike_dialog").css("top", "100px");
+// $("#ukloni_zainteresovane_korisnike_dialog").css("left", "100px");
+
+</script>

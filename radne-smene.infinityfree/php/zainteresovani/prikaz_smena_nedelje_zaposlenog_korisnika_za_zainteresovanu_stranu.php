@@ -1,0 +1,130 @@
+<?php
+include_once("../db/connect_to_db.php");
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$danasnji_datum = $_POST["danasnji_datum"];
+$danasnji_datum = str_replace("\"", "", $danasnji_datum);
+//echo $danasnji_datum;
+$datum = date('Y-m-d', strtotime(trim($danasnji_datum)));
+//echo $datum;
+
+$dbdata = getDataFromEnv();
+
+// $dan = $_POST['danas_dan'];
+// $mesec = $_POST['danas_mesec'];
+// $godina = $_POST['danas_godina'];
+
+$dsn = 'mysql:host=' . $dbdata["host"] . ';dbname=' . $dbdata["dbname"] . '';
+$user = $dbdata["username"];
+$pass = $dbdata["password"];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    //echo "conn succeeded";
+} catch (PDOException $e) {
+    echo "Connection failed: " . $e->getMessage();
+}
+
+//$korisnikid = getKorisnikID();
+
+$zaposleniid = $_POST['zaposleniid'];
+
+//FINDING THIS WEEK 
+$sql = "SELECT NedeljaID, DatumOd, DatumDo FROM nedelja WHERE FK_KorisnikID_N = :id AND CAST(:date AS DATE) BETWEEN DatumOd AND DatumDo ";
+$stmt = $pdo->prepare($sql);
+$stmt->execute(['date' => $datum, "id" => $zaposleniid]);
+//$stmt->execute();
+$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$id = "nothing here";
+$datumOd = "";
+$datumDo = "";
+foreach ($results as $row) {
+    //GET NEDELJA ID
+    $id = $row["NedeljaID"];
+    $datumOd = $row["DatumOd"];
+    $datumDo = $row["DatumDo"];
+}
+
+if ($datumOd == "") {
+
+    echo "<div class='card-view' style='padding: 20px; margin-top: 20px;'><p class='label-color' >Korisnik nije uneo nedelju.</p>
+       
+    </div>";
+    //include(__DIR__ . "/../html/prikaz_smena_nedelje.html");
+    return;
+}
+
+
+$datumPon = DateTime::createFromFormat('Y-m-d', $datumOd);
+$datumPonF =  $datumPon->format('d. M');
+
+$datumUto = clone $datumPon;
+$datumUto->modify("+1 day");
+$datumUtoF = $datumUto->format('d. M');
+
+$datumSre = clone $datumPon;
+$datumSre->modify("+2 day");
+$datumSreF = $datumSre->format('d. M');
+
+$datumCet = clone $datumPon;
+$datumCet->modify("+3 day");
+$datumCetF = $datumCet->format('d. M');
+
+$datumPet = clone $datumPon;
+$datumPet->modify("+4 day");
+$datumPetF = $datumPet->format('d. M');
+
+$datumSub = clone $datumPon;
+$datumSub->modify("+5 day");
+$datumSubF = $datumSub->format('d. M');
+
+
+$datumNed = DateTime::createFromFormat('Y-m-d', $datumDo);
+$datumNedF =  $datumNed->format('d. M');
+
+
+$datumOd = date("d/m/Y", strtotime($datumOd));
+$datumDo = date("d/m/Y", strtotime($datumDo));
+
+$stmt = null;
+//echo $id;
+
+$sqlSmene = "SELECT * FROM smena WHERE FK_NedeljaID = :id ORDER BY Datum";
+$stmt2 = $pdo->prepare($sqlSmene);
+$stmt2->execute(['id' => $id]);
+$smene = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+
+$vremena = array();
+$index = 0;
+foreach ($smene as $row_smena) {
+
+
+    if ($row_smena["FK_TipDanaID"] == 1) {
+        $vreme_od_object = new DateTime($row_smena["VremeOd"]);
+        $vreme_od = $vreme_od_object->format("H:i");
+
+        $vreme_do_object = new DateTime($row_smena["VremeDo"]);
+        $vreme_do = $vreme_do_object->format("H:i");
+        $vremena[$index] = $vreme_od . " - " . $vreme_do;
+    } else {
+        $oznaka = getOznaka($row_smena["FK_TipDanaID"], $pdo);
+        $vremena[$index] = $oznaka;
+    }
+
+    $index++;
+}
+
+function getOznaka($id, $pdo)
+{
+    $sql = "SELECT `Oznaka` FROM tipdana WHERE TipDanaID=:tipdanaid";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(["tipdanaid" => $id]);
+    $result = $stmt->fetch();
+    return $result['Oznaka'];
+}
+
+include("../../html/zainteresovani/prikaz_smena_nedelje_zaposlenog_za_zainteresovanog.html");

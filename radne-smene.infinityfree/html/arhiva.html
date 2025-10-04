@@ -1,0 +1,509 @@
+<link rel="stylesheet" href="css/prikaz_smena.css" />
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script> -->
+<script src="js/html2canvas.min.js"></script>
+<script src="js/css_style_calculations.js"></script>
+
+<h3 name="naslov" style="margin-top: 10px">ARHIVA</h3>
+
+<div id="list_of_days_portrait">
+  <div id="info_arhiva" name="info">
+    <div id="info_rotiranje">
+      <div class="margin-lr">
+        <p
+          id="close_rotiranje"
+          class="fc-white"
+          style="float: right; margin: 5px 5px 5px 0"
+        >
+          X
+        </p>
+      </div>
+      <div class="card-view bg-pink" style="padding: 10px">
+        <img src="icons/rotate_device_white.png" width="40" />
+        <p class="fc-white fs-6" style="display: inline; margin: 5px 5px 5px 0">
+          Rotirajte smartphone da biste videli podatke u tabeli.
+        </p>
+      </div>
+    </div>
+
+    <div id="info_screenshot">
+      <div class="margin-lr">
+        <p
+          id="close_info_screenshot"
+          class="fc-white"
+          style="float: right; margin: 5px 5px 5px 0"
+        >
+          X
+        </p>
+      </div>
+      <div class="card-view bg-pink" style="padding: 10px">
+        <img src="icons/save_purple.png" width="40" />
+        <p class="fc-white fs-6" style="display: inline; margin: 5px 5px 5px 0">
+          Klik na ovu ikonicu će sačuvati dva screenshota smena koje su trenutno
+          prikazane. Jedan screenshot je u boji, drugi je crno-beli. Nalaze se u
+          Galeriji u folderu Radne Smene.
+        </p>
+      </div>
+    </div>
+
+    <div id="info_instructions">
+      <div class="margin-lr">
+        <p
+          id="close_instructions"
+          class="fc-white"
+          style="float: right; margin: 5px 5px 5px 0"
+        >
+          X
+        </p>
+      </div>
+      <div class="card-view bg-pink" style="padding: 10px">
+        <p
+          class="fc-white fs-6"
+          style="display: inline-block; margin: 5px 5px 5px 0"
+        >
+          Ispod možete videti sve nedelje.
+        </p>
+        <p
+          class="fc-white fs-6"
+          style="display: inline-block; margin: 5px 5px 5px 0"
+        >
+          Prvo se prikazuje nedelja koja je poslednja prema datumu.
+        </p>
+        <p
+          class="fc-white fs-6"
+          style="display: inline-block; margin: 5px 5px 5px 0"
+        >
+          Kliknite na strelice levo i desno da vidite prethodne i sledeće
+          nedelje.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="stampanje_lista">
+    <div class="card-view">
+      <div class="header-list-portrait d-flex">
+        <span style="margin-left: 10px">
+          <img
+            src="icons/archive_left_arrow_purple_outlined.png"
+            width="40"
+            id="prethodna_nedelja"
+            style="float: left; display: inline"
+          />
+        </span>
+        <div class="center">
+          <h4 class="heading">
+            <pre
+              id="datum_od_pre"
+            >Od: &nbsp; <span id="datum_od_lista"><?php echo $datumOd; ?></span></pre>
+          </h4>
+          <h4 class="heading">
+            <pre
+              id="datum_do_pre"
+            >Do: &nbsp; <span id="datum_do_lista"><?php echo $datumDo; ?></span></pre>
+          </h4>
+        </div>
+        <span style="margin-right: 10px">
+          <img
+            src="icons/archive_right_arrow_purple_outlined.png"
+            width="40"
+            id="sledeca_nedelja"
+            style="float: right; display: inline"
+          />
+        </span>
+      </div>
+    </div>
+
+    <ul
+      class="card-view"
+      style="list-style-type: none"
+      name="prikaz-smena-lista"
+    >
+      <li name="prikaz-smena-lista-arhiva-li">
+        <span class="date" id="datumPon" name="short-date"
+          ><?php echo $datumPonF; ?></span
+        >
+        <span class="day-name"><b>Ponedeljak:</b></span>
+        <span id="vremePon" class="m-l"><?php echo $vremena[0]; ?></span>
+      </li>
+      <li name="prikaz-smena-lista-arhiva-li">
+        <span class="date" id="datumUto" name="short-date"
+          ><?php echo $datumUtoF; ?></span
+        >
+        <span class="day-name"><b>Utorak:</b></span>
+        <span id="vremeUto" class="m-l"><?php echo $vremena[1]; ?></span>
+      </li>
+      <li name="prikaz-smena-lista-arhiva-li">
+        <span class="date" id="datumSre" name="short-date"
+          ><?php echo $datumSreF; ?></span
+        >
+        <span class="day-name"><b>Sreda:</b></span>
+        <span id="vremeSre" class="m-l"><?php echo $vremena[2]; ?></span>
+      </li>
+      <li name="prikaz-smena-lista-arhiva-li">
+        <span class="date" id="datumCet" name="short-date"
+          ><?php echo $datumCetF; ?></span
+        >
+        <span class="day-name"><b>Četvrtak:</b></span>
+        <span id="vremeCet" class="m-l"><?php echo $vremena[3]; ?></span>
+      </li>
+      <li name="prikaz-smena-lista-arhiva-li">
+        <span class="date" id="datumPet" name="short-date"
+          ><?php echo $datumPetF; ?></span
+        >
+        <span class="day-name"><b>Petak:</b></span>
+        <span id="vremePet" class="m-l"><?php echo $vremena[4]; ?></span>
+      </li>
+      <li name="prikaz-smena-lista-arhiva-li">
+        <span class="date" id="datumSub" name="short-date"
+          ><?php echo $datumSubF; ?></span
+        >
+        <span class="day-name"><b>Subota:</b></span>
+        <span id="vremeSub" class="m-l"><?php echo $vremena[5]; ?></span>
+      </li>
+      <li name="prikaz-smena-lista-arhiva-li">
+        <span class="date" id="datumNed" name="short-date"
+          ><?php echo $datumNedF; ?></span
+        >
+        <span class="day-name"><b>Nedelja:</b></span>
+        <span id="vremeNed" class="m-l"><?php echo $vremena[6]; ?></span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div id="table_of_days_landscape" class="card-view">
+  <table class="shift-table" id="stampanje_tabela">
+    <thead>
+      <th colspan="7">
+        <div id="header-arhiva" style="height: 40px !important">
+          <span style="margin-left: 10px">
+            <img
+              src="icons/archive_left_arrow_purple_outlined.png"
+              width="30"
+              id="prethodna_nedelja_tabela"
+              style="float: left; display: inline"
+            />
+          </span>
+          <pre
+            id="datum_od_pre"
+            style="display: inline"
+          >Datum od: &nbsp;<span id="datum_od_tabela"><?php echo $datumOd; ?></span> &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp; Datum do:&nbsp; <span id="datum_do_tabela"><?php echo $datumDo; ?></span></pre>
+
+          <span style="margin-right: 10px">
+            <img
+              src="icons/archive_right_arrow_purple_outlined.png"
+              width="30"
+              id="sledeca_nedelja_tabela"
+              style="float: right; display: inline"
+            />
+          </span>
+        </div>
+      </th>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><b>Ponedeljak</b></td>
+        <td><b>Utorak</b></td>
+        <td><b>Sreda</b></td>
+        <td><b>Četvrtak</b></td>
+        <td><b>Petak</b></td>
+        <td><b>Subota</b></td>
+        <td><b>Nedelja</b></td>
+      </tr>
+      <tr>
+        <td name="date-short-tabela-arhiva" id="Pon">
+          <b id="datumPonTable"><?php echo $datumPonF; ?></b>
+        </td>
+        <td name="date-short-tabela-arhiva" id="Uto">
+          <b id="datumUtoTable"><?php echo $datumUtoF; ?></b>
+        </td>
+        <td name="date-short-tabela-arhiva" id="Sre">
+          <b id="datumSreTable"><?php echo $datumSreF; ?></b>
+        </td>
+        <td name="date-short-tabela-arhiva" id="Cet">
+          <b id="datumCetTable"><?php echo $datumCetF; ?></b>
+        </td>
+        <td name="date-short-tabela-arhiva" id="Pet">
+          <b id="datumPetTable"><?php echo $datumPetF; ?></b>
+        </td>
+        <td name="date-short-tabela-arhiva" id="Sub">
+          <b id="datumSubTable"><?php echo $datumSubF; ?></b>
+        </td>
+        <td name="date-short-tabela-arhiva" id="Ned">
+          <b id="datumNedTable"><?php echo $datumNedF; ?></b>
+        </td>
+      </tr>
+      <tr>
+        <td name="vremena_tabela" id="vremePonTable">
+          <?php echo $vremena[0]; ?>
+        </td>
+        <td name="vremena_tabela" id="vremeUtoTable">
+          <?php echo $vremena[1]; ?>
+        </td>
+        <td name="vremena_tabela" id="vremeSreTable">
+          <?php echo $vremena[2]; ?>
+        </td>
+        <td name="vremena_tabela" id="vremeCetTable">
+          <?php echo $vremena[3]; ?>
+        </td>
+        <td name="vremena_tabela" id="vremePetTable">
+          <?php echo $vremena[4]; ?>
+        </td>
+        <td name="vremena_tabela" id="vremeSubTable">
+          <?php echo $vremena[5]; ?>
+        </td>
+        <td name="vremena_tabela" id="vremeNedTable">
+          <?php echo $vremena[6]; ?>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="nedeljaid" nedelja_id="<?php echo $id; ?>"></div>
+
+<div id="test"></div>
+<script>
+  //alert("id: " + $("#nedeljaid").attr("nedelja_id"));
+
+  if (getCookie("show_info") == "true") {
+    show_info_balloon("info_arhiva");
+  } else if (getCookie("show_info") == "false") {
+    hide_all_info_balloons();
+  }
+
+  hide_info_balloon_callback("info_ikonice", function () {
+    $("[name='naslov']")[0].scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+
+  $("#screenshot_list").removeClass("home_page");
+  $("#screenshot_tabela").removeClass("home_page");
+
+  function isPortrait() {
+    return window.innerHeight >= window.innerWidth;
+  }
+
+  function formatDMYForShowing(datetext) {
+    var date = datetext.split(". ")[0];
+    var month = datetext.split(". ")[1];
+    var datum = date + ". " + toMesecNaSrpskomText(month);
+
+    if (datum.includes("undefined")) {
+      return "";
+    }
+
+    console.log("Datum: " + datum);
+    return datum;
+  }
+
+  $("[name='short-date']").each(function () {
+    $(this).text(formatDMYForShowing($(this).text()));
+  });
+
+  $(document).ready(function () {
+    zaokruziDanasArhivaLista();
+  });
+
+  $(document).ready(function () {
+    // Call the function when page loads
+
+    // Also call it on orientation change
+    $(window).on("orientationchange", function () {
+      $("#table_of_days_landscape")[0].scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      //console.log($("#test").html($("#nedeljaid").attr("nedelja_id")));
+      if (!isPortrait()) {
+        //console.log($("#test").html($("#nedeljaid").attr("nedelja_id")));
+        popuniTabeluIstomNedeljomKaoUListi($("#nedeljaid").attr("nedelja_id"));
+      }
+      if (isPortrait()) {
+        popuniListuIstomNedeljomKaoUTabeli($("#nedeljaid").attr("nedelja_id"));
+      }
+      setTimeout(function () {
+        zaokruziDanasArhivaTabela();
+      }, 100);
+    });
+
+    $(window).on("resize", function () {
+      $("#table_of_days_landscape")[0].scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      if (!isPortrait()) {
+        //alert("nedeljaid: " +$("#nedeljaid").attr("nedelja_id"));
+        popuniTabeluIstomNedeljomKaoUListi($("#nedeljaid").attr("nedelja_id"));
+      }
+      if (isPortrait()) {
+        popuniListuIstomNedeljomKaoUTabeli($("#nedeljaid").attr("nedelja_id"));
+      }
+      setTimeout(function () {
+        zaokruziDanasArhivaTabela();
+      }, 100);
+    });
+  });
+  // $("#rotateNotice").hide();
+
+  function popuniTabeluIstomNedeljomKaoUListi(nedeljaid) {
+    var nedeljaIdData = new FormData();
+    nedeljaIdData.append("nedeljaid", nedeljaid);
+
+    var xmlHttpRequest = new XMLHttpRequest();
+    xmlHttpRequest.open("POST", "php/get_nedelja_by_id.php", true);
+    xmlHttpRequest.onreadystatechange = function (event) {
+      //alert("status: " + xmlHttpRequest.status + ", readyState: " + xmlHttpRequest.readyState);
+      if (xmlHttpRequest.status == 200 && xmlHttpRequest.readyState == 4) {
+        //alert("status 200 ready state 4");
+        var json = xmlHttpRequest.responseText;
+        var arrayVremenaDatumi = JSON.parse(json);
+        var vremena = arrayVremenaDatumi[0];
+        var datumOd = arrayVremenaDatumi[1];
+        var datumDo = arrayVremenaDatumi[2];
+        var datumi = arrayVremenaDatumi[3];
+
+        $("#vremePonTable").html(vremena[0]);
+        $("#vremeUtoTable").html(vremena[1]);
+        $("#vremeSreTable").html(vremena[2]);
+        $("#vremeCetTable").html(vremena[3]);
+        $("#vremePetTable").html(vremena[4]);
+        $("#vremeSubTable").html(vremena[5]);
+        $("#vremeNedTable").html(vremena[6]);
+
+        if (datumi.length > 0) {
+          for (let i = 0; i < datumi.length; i++) {
+            var datum = new Date(datumi[i]);
+            if (isNaN(datum)) {
+              for (let i = 0; i < 7; i++) {
+                datumi[i] = "";
+              }
+            } else {
+              var dan = datum.getDate();
+              var mesec = datum.getMonth() + 1;
+              mesec = toMesecNaSrpskom(mesec);
+
+              datumi[i] = dan + ". " + mesec;
+            }
+          }
+        }
+
+        $("#datumPonTable").html(datumi[0]);
+        $("#datumUtoTable").html(datumi[1]);
+        $("#datumSreTable").html(datumi[2]);
+        $("#datumCetTable").html(datumi[3]);
+        $("#datumPetTable").html(datumi[4]);
+        $("#datumSubTable").html(datumi[5]);
+        $("#datumNedTable").html(datumi[6]);
+
+        //DATUM OD
+        var datumOdObj = new Date(datumOd);
+
+        var danOd = datumOdObj.getDate();
+        var mesecOd = datumOdObj.getMonth() + 1;
+        var godinaOd = datumOdObj.getFullYear();
+
+        //DATUM DO
+        var datumDoObj = new Date(datumDo);
+
+        var danDo = datumDoObj.getDate(); // Day of the month (1–31)
+        var mesecDo = datumDoObj.getMonth() + 1; // Month (0–11, so add 1)
+        var godinaDo = datumDoObj.getFullYear(); // Full year (e.g., 2025)
+
+        $("#datum_od_tabela").html(
+          danOd +
+            "/" +
+            (mesecOd.length == 1 ? "0" + mesecOd : mesecOd) +
+            "/" +
+            godinaOd
+        );
+        $("#datum_do_tabela").html(
+          danDo +
+            "/" +
+            (mesecDo.length == 1 ? "0" + mesecDo : mesecDo) +
+            "/" +
+            godinaDo
+        );
+
+        refreshArhivaToday();
+      }
+    };
+    xmlHttpRequest.send(nedeljaIdData);
+  }
+
+  function popuniListuIstomNedeljomKaoUTabeli(nedeljaid) {
+    var nedeljaIdData = new FormData();
+    nedeljaIdData.append("nedeljaid", nedeljaid);
+
+    var xmlHttpRequest = new XMLHttpRequest();
+    xmlHttpRequest.open("POST", "php/get_nedelja_by_id.php", true);
+    xmlHttpRequest.onreadystatechange = function (event) {
+      //alert("status: " + xmlHttpRequest.status + ", readyState: " + xmlHttpRequest.readyState);
+      if (xmlHttpRequest.status == 200 && xmlHttpRequest.readyState == 4) {
+        //alert("status 200 ready state 4");
+        var json = xmlHttpRequest.responseText;
+        var arrayVremenaDatumi = JSON.parse(json);
+        var vremena = arrayVremenaDatumi[0];
+        var datumOd = arrayVremenaDatumi[1];
+        var datumDo = arrayVremenaDatumi[2];
+        var datumi = arrayVremenaDatumi[3];
+
+        $("#vremePon").html(vremena[0]);
+        $("#vremeUto").html(vremena[1]);
+        $("#vremeSre").html(vremena[2]);
+        $("#vremeCet").html(vremena[3]);
+        $("#vremePet").html(vremena[4]);
+        $("#vremeSub").html(vremena[5]);
+        $("#vremeNed").html(vremena[6]);
+
+        if (datumi.length > 0) {
+          for (let i = 0; i < datumi.length; i++) {
+            var datum = new Date(datumi[i]);
+            if (isNaN(datum)) {
+              for (let i = 0; i < 7; i++) {
+                datumi[i] = "";
+              }
+            } else {
+              var dan = datum.getDate();
+              var mesec = datum.getMonth() + 1;
+              mesec = toMesecNaSrpskom(mesec);
+
+              datumi[i] = dan + ". " + mesec;
+            }
+          }
+        }
+
+        $("#datumPon").html(datumi[0]);
+        $("#datumUto").html(datumi[1]);
+        $("#datumSre").html(datumi[2]);
+        $("#datumCet").html(datumi[3]);
+        $("#datumPet").html(datumi[4]);
+        $("#datumSub").html(datumi[5]);
+        $("#datumNed").html(datumi[6]);
+
+        //DATUM OD
+        var datumOdObj = new Date(datumOd);
+
+        var danOd = datumOdObj.getDate();
+        var mesecOd = datumOdObj.getMonth() + 1;
+        var godinaOd = datumOdObj.getFullYear();
+
+        //DATUM DO
+        var datumDoObj = new Date(datumDo);
+
+        var danDo = datumDoObj.getDate(); // Day of the month (1–31)
+        var mesecDo = datumDoObj.getMonth() + 1; // Month (0–11, so add 1)
+        var godinaDo = datumDoObj.getFullYear(); // Full year (e.g., 2025)
+
+        $("#datum_od_lista").html(danOd + "/" + mesecOd + "/" + godinaOd);
+        $("#datum_do_lista").html(danDo + "/" + mesecDo + "/" + godinaDo);
+
+        refreshArhivaToday();
+      }
+    };
+    xmlHttpRequest.send(nedeljaIdData);
+  }
+</script>

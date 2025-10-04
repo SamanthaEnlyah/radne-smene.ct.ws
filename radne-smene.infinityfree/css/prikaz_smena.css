@@ -1,0 +1,237 @@
+.shift-table {
+  margin-left: 12px;
+  margin-right: 12px;
+  border-radius: 5px;
+  border-collapse: collapse;
+  background-color: #eadaf5;
+}
+
+.shift-table th,
+.shift-table td {
+  color: #5d1a8a;
+  padding: 5px;
+  text-align: center;
+}
+
+.shift-table thead th[colspan="7"] {
+  background-color: #5d1a8a;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-align: center;
+  color: white;
+  border-radius: 5px;
+  height: 40px;
+}
+
+#datum_od, #datum_do, #datum_od_pre, #datum_do_pre, #datum_od_tabela, #datum_od_lista{
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+   
+}
+
+#screenshot{
+  float: right;
+}
+
+
+
+.black-white{
+  background-color: white !important;
+  color: black !important;
+  
+}
+
+
+.header-list-portrait{
+  background-color: #541291;
+  border-radius: 5px;
+  padding-top: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+
+}
+
+.heading{
+  /* color: #5d1a8a; */
+  color: white;
+}
+
+.date{
+  display: inline-block;
+  width: 70px;
+  margin-left: 10px;
+  margin-right: 10px;
+  font-weight: bold;
+ }
+
+ .day-name{
+  display: inline-block;
+  width: 110px;
+ }
+  
+ #list_of_days_portrait{
+    color: #67139e;
+ }
+ 
+
+ .margin-lr{
+  margin-right: 20px;
+  margin-left: 20px;
+  
+ }
+
+.margin-t{
+  margin-top: 20px;
+}
+
+.width{
+  width: 95%;
+}
+
+#dani_u_nedelji{
+  width: 300px;
+}
+
+.fc-purple{
+  color:#541291;
+}
+
+
+.fc-white{
+  color: #fff;
+}
+
+.bg-pink{
+  background-color: rgb(255, 37, 208);
+}
+
+
+
+.filter{
+    margin-top: 10px;
+    font-size: medium;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #541291;
+    background-color: #ab74df;
+    color: white;
+    width: 75vw;
+}
+
+
+ .fields{
+  display: flex; 
+  gap: 10px;
+ }
+
+ .check-tap{
+    height: 25px;
+    width: 25px;
+    background-color: #eadaf5;
+    
+    /* vertical-align: ; */
+    accent-color: #541291;
+    box-shadow: 0 0 5px #9b59b6;
+ }
+
+  .underline{
+    border-bottom: 1px solid #541291;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    width: 100px;
+  }
+
+ .smene-scroll{
+    list-style-type: none;
+    /* height: 350px; */
+    width: fit-content;
+    /* width: 140px; */
+    /* overflow-y: scroll; */
+    display: block; 
+ }
+
+ 
+ /* SCROLL STYLING */
+.smene-scroll::-webkit-scrollbar {
+  width: 20px;
+}
+
+.smene-scroll::-webkit-scrollbar-track {
+  background: #cca0e6; 
+  border-radius: 4px;
+}
+
+.smene-scroll::-webkit-scrollbar-thumb {
+  background: #5d1a8a; 
+  border-radius: 4px;
+}
+
+.smene-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8007a5; 
+}
+
+
+[name='vremena_tabela']{
+  width: 120px;
+}
+
+/* 
+ [name='prikaz-smena-lista-li']{
+    
+ } */
+
+ .danas{
+    border:2px solid #67139e;
+    border-radius: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+
+ }
+
+ .danas .date{
+  margin-left:2px;
+ }
+ 
+ 
+ .danas-datum-tabela{
+    border:2px solid #67139e;
+    border-radius: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+    border-bottom: none;
+ }
+
+.danas-vreme-tabela{
+    border:2px solid #67139e;
+    border-radius: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+
+    border-top: none;
+ }
+ 
+
+ .m-l{
+  margin-left: 20px;
+ }
+
+ .select-korisnici{
+  background-color:#8b1bd6;
+  border: 1px solid #ba8dd8;
+  border-radius: 10px;
+  color: white;
+  padding: 10px;
+  font-family: Calibri, Georgia, serif;
+ }
+
+  .select-korisnici option{
+    background-color: #8128ca;
+    color: white;
+    border: 1px solid #ba8dd8;
+    
+  } 
+
+  .select-korisnici:focus{
+    
+    outline: 1px solid #ffffff;
+    border: 1px solid #ba8dd8;
+  }
